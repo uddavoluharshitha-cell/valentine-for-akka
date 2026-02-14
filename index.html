@@ -1,0 +1,257 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Akka 💖</title>
+
+<style>
+body {
+    background: #ffe6f0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 40px;
+    margin: 0;
+}
+
+button {
+    padding: 12px 22px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    background: #ff4d6d;
+    color: white;
+}
+
+button:hover {
+    background: #ff335c;
+}
+
+#quiz h1 {
+    color: #ff4d6d;
+    font-size: 30px;
+}
+
+#reaction {
+    font-size: 42px;
+    margin-top: 20px;
+}
+
+/* LEVEL 2 */
+#level2 {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.3;
+    animation: float 12s infinite linear;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-120vh); }
+}
+
+.character {
+    position: absolute;
+    bottom: 20px;
+    width: 160px;
+}
+
+.left { left: 20px; }
+.right { right: 20px; }
+
+.gif {
+    width: 120px;
+    margin-bottom: 10px;
+}
+
+.centerBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.9);
+    padding: 35px;
+    border-radius: 22px;
+    width: 340px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.box p {
+    font-size: 18px;
+    color: #444;
+    margin: 12px 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.box p.show {
+    opacity: 1;
+}
+
+.final {
+    color: #ff4d6d;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* FINAL VALENTINE SCREEN */
+#valentine {
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:relative;
+    overflow:hidden;
+}
+
+#noBtn {
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUIZ -->
+<div id="quiz">
+    <h1 id="question"></h1>
+    <button onclick="choose(0)" id="opt1"></button>
+    <button onclick="choose(1)" id="opt2"></button>
+    <div id="reaction"></div>
+</div>
+
+<!-- LEVEL 2 -->
+<div id="level2" onclick="nextLine()">
+
+    <span class="heart" style="left:10%;">💖</span>
+    <span class="heart" style="left:30%;">💖</span>
+    <span class="heart" style="left:50%;">💖</span>
+    <span class="heart" style="left:70%;">💖</span>
+    <span class="heart" style="left:90%;">💖</span>
+
+    <img class="character left" src="https://media.tenor.com/3xXg3Kx5E2cAAAAi/doraemon.gif">
+    <img class="character right" src="https://media.tenor.com/2roX3uxz_68AAAAi/shizuka.gif">
+
+    <div class="centerBox">
+        <img class="gif" src="https://media.tenor.com/6uHiHBHG22wAAAAi/peach-and-goma.gif">
+
+        <div class="box">
+            <p id="l0">Hehe 😜</p>
+            <p id="l1">You know me so well</p>
+            <p id="l2">Obviously I am the best sister</p>
+            <p id="l3">And your favourite problem</p>
+            <p id="l4">Also you are my always ATM 💸</p>
+            <p id="l5" class="final">Happy Valentine’s Day Akka ❤️</p>
+        </div>
+    </div>
+</div>
+
+<!-- FINAL QUESTION -->
+<div id="valentine">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button onclick="sayYes()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<script>
+let index = 0;
+
+const questions = [
+  { 
+    question: "Do you like me or obviously me? 😏",
+    options: ["me 🙂", "Obviously me 😎"], 
+    correct: "Obviously me 😎"
+  },
+  { 
+    question: "Am I listener or talkative? 🤔",
+    options: ["Listener 👂", "Talkative 🗣️"], 
+    correct: "Listener 👂"
+  },
+  { 
+    question: "Describe my personality in one word ✨",
+    options: ["Legendary 😎", "Magnetic 🧲"], 
+    correct: "Magnetic 🧲"
+  },
+  { 
+    question: "Me as your what? 😜",
+    options: ["Younger sister 👶", "Elder sister 😏"], 
+    correct: "Elder sister 😏"
+  }
+];
+
+function loadQuestion() {
+    reaction.innerText = "";
+    question.innerText = questions[index].question;
+    opt1.innerText = questions[index].options[0];
+    opt2.innerText = questions[index].options[1];
+}
+
+function choose(i) {
+    if (questions[index].options[i] === questions[index].correct) {
+        reaction.innerText = "😜";
+        setTimeout(() => {
+            index++;
+            index < questions.length ? loadQuestion() : (quiz.style.display="none", level2.style.display="flex");
+        }, 700);
+    } else reaction.innerText = "😒 Wrong answer!";
+}
+
+let current = 0;
+function nextLine() {
+    const line = document.getElementById("l" + current);
+    if (line) {
+        line.classList.add("show");
+        current++;
+        if(current > 5){
+            setTimeout(()=>{
+                level2.style.display="none";
+                valentine.style.display="flex";
+            },1000);
+        }
+    }
+}
+
+function moveNo(){
+    const btn=document.getElementById("noBtn");
+    btn.style.left=Math.random()*window.innerWidth+"px";
+    btn.style.top=Math.random()*window.innerHeight+"px";
+}
+
+function sayYes(){
+    document.getElementById("valentine").innerHTML =
+    `
+        <div style="
+            position:fixed;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            font-size:300px;
+            opacity:0.15;
+            z-index:-1;
+        ">💗</div>
+
+        <h1>Ok! I will be your Valentine ❤️</h1>
+        <h2>LOVE YOU AKKA 🫂</h2>
+    `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
